@@ -1,0 +1,352 @@
+.traffic-simulation {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+.simulation-canvas {
+  border: 3px solid #333;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+  background-color: #2d5016;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.info-panel {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(30, 30, 30, 0.95) 100%
+  );
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-width: 280px;
+  max-width: 320px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.panel-title {
+  margin: 0 0 15px 0;
+  font-size: 20px;
+  font-weight: bold;
+  color: #4a90e2;
+  border-bottom: 2px solid #4a90e2;
+  padding-bottom: 10px;
+  text-align: center;
+}
+
+.section-title {
+  margin: 15px 0 10px 0;
+  font-size: 16px;
+  font-weight: bold;
+  color: #f5a623;
+  border-bottom: 1px solid rgba(245, 166, 35, 0.3);
+  padding-bottom: 5px;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0;
+  font-size: 15px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.info-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.info-label {
+  font-weight: 600;
+  color: #4a90e2;
+}
+
+.info-value {
+  color: #7ed321;
+  font-weight: bold;
+  margin-left: 15px;
+}
+
+.road-emissions {
+  margin-top: 10px;
+}
+
+.emission-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 10px;
+  margin: 6px 0;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  border-left: 3px solid #f5a623;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.emission-row:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(5px);
+}
+
+.road-label {
+  font-weight: 600;
+  color: #ffd700;
+}
+
+.emission-value {
+  color: #7ed321;
+  font-weight: bold;
+}
+
+.emergency-alert {
+  margin-top: 20px;
+  padding: 15px;
+  background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+  border-radius: 10px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 16px;
+  animation: pulse 1s infinite;
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.emergency-direction {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #ffd700;
+  font-weight: 600;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.9);
+  }
+}
+
+.legend {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(30, 30, 30, 0.95) 100%
+  );
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  min-width: 180px;
+}
+
+.legend h3 {
+  margin: 0 0 15px 0;
+  font-size: 16px;
+  color: #4a90e2;
+  border-bottom: 2px solid #4a90e2;
+  padding-bottom: 8px;
+  text-align: center;
+}
+
+.legend-item {
+  margin: 10px 0;
+  font-size: 14px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  transition: all 0.3s;
+  cursor: default;
+}
+
+.legend-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(5px);
+}
+
+/* Highly Responsive Design - Full Screen Coverage */
+@media (max-width: 1920px) {
+  .simulation-canvas {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (max-width: 1500px) {
+  .info-panel,
+  .legend {
+    max-width: 260px;
+    min-width: 240px;
+    padding: 15px;
+  }
+
+  .panel-title,
+  .section-title {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .info-panel {
+    top: 10px;
+    left: 10px;
+    padding: 12px;
+    max-width: 240px;
+  }
+
+  .legend {
+    bottom: 10px;
+    right: 10px;
+    padding: 12px;
+    max-width: 240px;
+  }
+
+  .info-item,
+  .emission-row,
+  .legend-item {
+    font-size: 13px;
+    padding: 6px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .info-panel,
+  .legend {
+    font-size: 12px;
+    max-width: 200px;
+  }
+
+  .panel-title {
+    font-size: 16px;
+  }
+
+  .section-title {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 800px) {
+  .info-panel {
+    top: 5px;
+    left: 5px;
+    padding: 10px;
+    min-width: 180px;
+    max-width: 200px;
+  }
+
+  .legend {
+    bottom: 5px;
+    right: 5px;
+    padding: 10px;
+    min-width: 150px;
+    max-width: 180px;
+  }
+
+  .panel-title {
+    font-size: 15px;
+  }
+
+  .section-title {
+    font-size: 13px;
+  }
+
+  .info-item,
+  .emission-row,
+  .legend-item {
+    font-size: 11px;
+    padding: 5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .info-panel,
+  .legend {
+    padding: 8px;
+    font-size: 10px;
+    max-width: 160px;
+  }
+
+  .emergency-alert {
+    font-size: 12px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-panel {
+    min-width: 160px;
+    max-width: 180px;
+  }
+
+  .legend {
+    min-width: 130px;
+    max-width: 150px;
+  }
+
+  .panel-title {
+    font-size: 13px;
+  }
+}
+
+/* Landscape orientation for tablets and mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+  .info-panel {
+    top: 5px;
+    left: 5px;
+  }
+
+  .legend {
+    bottom: 5px;
+    right: 5px;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .simulation-canvas {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Loading state */
+.traffic-simulation.loading {
+  justify-content: center;
+  align-items: center;
+}
+
+.traffic-simulation.loading::before {
+  content: "Loading vehicles...";
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
