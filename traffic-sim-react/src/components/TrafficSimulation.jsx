@@ -714,6 +714,187 @@ const TrafficSimulation = () => {
     ctx.fillStyle = "#2d5016";
     ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
+    // Draw buildings in grass areas
+    const drawBuilding = (x, y, width, height, wallColor, roofColor) => {
+      // Main building wall
+      ctx.fillStyle = wallColor;
+      ctx.fillRect(x, y + height * 0.3, width, height * 0.7);
+      ctx.strokeStyle = "#1a1a1a";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(x, y + height * 0.3, width, height * 0.7);
+      
+      // Triangular roof
+      ctx.fillStyle = roofColor;
+      ctx.beginPath();
+      ctx.moveTo(x - 10, y + height * 0.3);
+      ctx.lineTo(x + width / 2, y);
+      ctx.lineTo(x + width + 10, y + height * 0.3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#1a1a1a";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      
+      // Chimney
+      ctx.fillStyle = "#8B4513";
+      ctx.fillRect(x + width * 0.7, y + height * 0.15, width * 0.12, height * 0.25);
+      ctx.strokeStyle = "#1a1a1a";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x + width * 0.7, y + height * 0.15, width * 0.12, height * 0.25);
+      
+      // Windows with frames
+      ctx.fillStyle = "#87CEEB";
+      const windowSize = 16;
+      const windowSpacing = 35;
+      const windowsPerRow = Math.floor(width / windowSpacing);
+      const startX = x + (width - windowsPerRow * windowSpacing) / 2 + 10;
+      
+      for (let row = 0; row < 2; row++) {
+        for (let col = 0; col < windowsPerRow; col++) {
+          const wx = startX + col * windowSpacing;
+          const wy = y + height * 0.4 + row * 35;
+          
+          // Window frame
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(wx - 2, wy - 2, windowSize + 4, windowSize + 4);
+          
+          // Window glass with reflection
+          const gradient = ctx.createLinearGradient(wx, wy, wx + windowSize, wy + windowSize);
+          gradient.addColorStop(0, "#87CEEB");
+          gradient.addColorStop(0.5, "#B0E0E6");
+          gradient.addColorStop(1, "#4682B4");
+          ctx.fillStyle = gradient;
+          ctx.fillRect(wx, wy, windowSize, windowSize);
+          
+          // Window cross
+          ctx.strokeStyle = "#fff";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(wx + windowSize / 2, wy);
+          ctx.lineTo(wx + windowSize / 2, wy + windowSize);
+          ctx.moveTo(wx, wy + windowSize / 2);
+          ctx.lineTo(wx + windowSize, wy + windowSize / 2);
+          ctx.stroke();
+        }
+      }
+      
+      // Door
+      const doorWidth = width * 0.2;
+      const doorHeight = height * 0.35;
+      const doorX = x + width * 0.15;
+      const doorY = y + height - doorHeight;
+      
+      // Door frame
+      ctx.fillStyle = "#654321";
+      ctx.fillRect(doorX - 3, doorY - 3, doorWidth + 6, doorHeight + 3);
+      
+      // Door
+      const doorGradient = ctx.createLinearGradient(doorX, doorY, doorX + doorWidth, doorY);
+      doorGradient.addColorStop(0, "#8B4513");
+      doorGradient.addColorStop(0.5, "#A0522D");
+      doorGradient.addColorStop(1, "#8B4513");
+      ctx.fillStyle = doorGradient;
+      ctx.fillRect(doorX, doorY, doorWidth, doorHeight);
+      ctx.strokeStyle = "#1a1a1a";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(doorX, doorY, doorWidth, doorHeight);
+      
+      // Door panels
+      ctx.strokeStyle = "#654321";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(doorX + 3, doorY + 3, doorWidth - 6, doorHeight * 0.45);
+      ctx.strokeRect(doorX + 3, doorY + doorHeight * 0.52, doorWidth - 6, doorHeight * 0.45);
+      
+      // Door knob
+      ctx.fillStyle = "#FFD700";
+      ctx.beginPath();
+      ctx.arc(doorX + doorWidth * 0.8, doorY + doorHeight * 0.5, 4, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.strokeStyle = "#DAA520";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    };
+
+    const drawTree = (x, y, size) => {
+      // Tree trunk with texture
+      const trunkGradient = ctx.createLinearGradient(x - size * 0.2, y, x + size * 0.2, y);
+      trunkGradient.addColorStop(0, "#3d1f00");
+      trunkGradient.addColorStop(0.5, "#5C4033");
+      trunkGradient.addColorStop(1, "#3d1f00");
+      ctx.fillStyle = trunkGradient;
+      ctx.fillRect(x - size * 0.2, y, size * 0.4, size * 0.8);
+      ctx.strokeStyle = "#2d1600";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x - size * 0.2, y, size * 0.4, size * 0.8);
+      
+      // Tree foliage with gradient (multiple layers for depth)
+      // Back layer
+      const foliageGradient1 = ctx.createRadialGradient(x, y - size * 0.3, 0, x, y - size * 0.3, size * 0.6);
+      foliageGradient1.addColorStop(0, "#90EE90");
+      foliageGradient1.addColorStop(1, "#228B22");
+      ctx.fillStyle = foliageGradient1;
+      ctx.beginPath();
+      ctx.arc(x, y - size * 0.3, size * 0.6, 0, 2 * Math.PI);
+      ctx.fill();
+      
+      // Left side
+      const foliageGradient2 = ctx.createRadialGradient(x - size * 0.3, y, 0, x - size * 0.3, y, size * 0.5);
+      foliageGradient2.addColorStop(0, "#98FB98");
+      foliageGradient2.addColorStop(1, "#2E8B57");
+      ctx.fillStyle = foliageGradient2;
+      ctx.beginPath();
+      ctx.arc(x - size * 0.3, y, size * 0.5, 0, 2 * Math.PI);
+      ctx.fill();
+      
+      // Right side
+      const foliageGradient3 = ctx.createRadialGradient(x + size * 0.3, y, 0, x + size * 0.3, y, size * 0.5);
+      foliageGradient3.addColorStop(0, "#98FB98");
+      foliageGradient3.addColorStop(1, "#2E8B57");
+      ctx.fillStyle = foliageGradient3;
+      ctx.beginPath();
+      ctx.arc(x + size * 0.3, y, size * 0.5, 0, 2 * Math.PI);
+      ctx.fill();
+      
+      // Highlight dots for leaves
+      ctx.fillStyle = "#ADFF2F";
+      for (let i = 0; i < 5; i++) {
+        const angle = (Math.PI * 2 * i) / 5;
+        const hx = x + Math.cos(angle) * size * 0.3;
+        const hy = y - size * 0.2 + Math.sin(angle) * size * 0.3;
+        ctx.beginPath();
+        ctx.arc(hx, hy, size * 0.08, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+    };
+
+    // Top-left quadrant buildings and trees
+    drawBuilding(100, 80, 180, 140, "#E8B4A0", "#8B0000");
+    drawBuilding(320, 100, 150, 120, "#F5DEB3", "#CD5C5C");
+    drawTree(550, 200, 50);
+    drawTree(650, 150, 45);
+    drawTree(750, 220, 55);
+
+    // Top-right quadrant buildings and trees
+    drawBuilding(1550, 80, 200, 150, "#FFE4B5", "#A52A2A");
+    drawBuilding(1800, 120, 170, 130, "#DEB887", "#B22222");
+    drawTree(2050, 200, 50);
+    drawTree(2150, 160, 48);
+    drawTree(2250, 210, 52);
+
+    // Bottom-left quadrant buildings and trees
+    drawBuilding(120, 950, 190, 145, "#F0E68C", "#DC143C");
+    drawBuilding(350, 980, 160, 125, "#FFE4C4", "#C71585");
+    drawTree(570, 1100, 50);
+    drawTree(680, 1050, 47);
+    drawTree(780, 1120, 53);
+
+    // Bottom-right quadrant buildings and trees
+    drawBuilding(1570, 970, 185, 140, "#FFDAB9", "#8B4513");
+    drawBuilding(1810, 1000, 175, 135, "#F5DEB3", "#B8860B");
+    drawTree(2080, 1100, 50);
+    drawTree(2180, 1060, 49);
+    drawTree(2270, 1130, 51);
+
     // Draw road borders (darker edges for realism) - SCALED FOR 2400x1350 (25% larger)
     ctx.fillStyle = "#222";
     // Horizontal road borders (LEFT-RIGHT roads) - MUCH WIDER: 350px total height (was 280px)
